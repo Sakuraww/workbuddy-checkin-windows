@@ -1,0 +1,58 @@
+{
+  "_comment": "这是模板，不要直接用。WorkBuddy 国内版在 app 里「添加账号」用短信登录，或 add_account.py 批量导入；WorkBuddy AI 国际版在 app 里选平台「WorkBuddy AI」点「Google 授权登录」，或运行 workbuddy_intl_login.py；Trae 在 app 里点「导入本机 Trae 账号」，脚本从客户端 storage.json 解密取令牌（不显示、不改客户端文件）。accounts.json 等同于账号密码，勿提交、勿分享。",
+  "_platforms": {
+    "workbuddy": "默认平台；缺省 platform 字段时按这个处理。base_url 默认 https://www.codebuddy.cn，备用 copilot.tencent.com",
+    "workbuddy_intl": "国际版 www.workbuddy.ai，登录态与国内版不通用。用 Google / GitHub / X 设备授权登录，自带 refresh_token 可自动续期",
+    "trae": "base_url 默认 https://api.trae.cn；device_id 必填（必须是本机客户端注册过的十进制设备号），否则会被拒成 9074"
+  },
+  "_intl_keepalive": "国际版每日 30(Free)/50(Pro) 积分的活跃奖励要求当天至少一次模型调用、次日发放；所以每天除了尝试领取签到，还会用 intl_keepalive_models 里的 0.00x 限免模型发一次 intl_keepalive_message。限免名单是官方活动、会变，请在客户端模型选择器里确认倍率 0.00x 后更新此列表；脚本只调用这些模型，绝不自动降级到计费模型。intl_verify_no_charge 打开后会在保活前后各查一次总积分，若下降就告警（接口变动只影响告警，不影响签到结果）。",
+  "intl_keepalive_models": [
+    "deepseek-v4.1-flash",
+    "hy3",
+    "hy4-preview",
+    "hy4-preview-f"
+  ],
+  "intl_keepalive_message": "hello",
+  "intl_verify_no_charge": false,
+  "start_jitter_seconds": 180,
+  "account_gap_min": 5,
+  "account_gap_max": 10,
+  "accounts": [
+    {
+      "platform": "workbuddy",
+      "name": "主号",
+      "access_token": "",
+      "refresh_token": "",
+      "uid": "",
+      "enterprise_id": "",
+      "domain": "",
+      "seq": 0,
+      "alias": "主号备注示例"
+    },
+    {
+      "platform": "workbuddy_intl",
+      "name": "Google 账号 A",
+      "access_token": "",
+      "refresh_token": "",
+      "uid": "",
+      "base_url": "https://www.workbuddy.ai",
+      "source": "oauth",
+      "seq": 0,
+      "alias": ""
+    },
+    {
+      "platform": "trae",
+      "name": "Trae 账号",
+      "access_token": "",
+      "refresh_token": "",
+      "device_id": "",
+      "uid": "",
+      "region": "CN",
+      "base_url": "https://api.trae.cn",
+      "source": "local",
+      "seq": 0,
+      "alias": ""
+    }
+  ],
+  "_seq_alias": "v1.9 起：seq（序号，首次刷新自动分配，只增不复用）、alias（备注名，界面里点「设置备注名」写入）都是可选字段，缺失时会自动补建，不需要手填。"
+}

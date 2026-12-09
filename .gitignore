@@ -1,0 +1,25 @@
+# ===== 账号与令牌：绝对不能进仓库 =====
+accounts.json
+accounts.before-*.json
+tokens.txt
+.checkin_state.json
+.checkin_balance.json
+*.tgz
+
+# ===== 运行时产物 =====
+server.log
+checkin.log
+*.log
+打开控制台.url
+WorkBuddy 签到中心.lnk
+__pycache__/
+*.pyc
+
+# ===== 本地备份与打包产物 =====
+_backup_v11/
+dist/
+
+# ===== 系统杂项 =====
+Thumbs.db
+desktop.ini
+.DS_Store

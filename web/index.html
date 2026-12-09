@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="wb-token" content="__WB_TOKEN__">
+<title>WorkBuddy 签到中心</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">WB</div>
+      <div>
+        <h1>WorkBuddy 签到中心</h1>
+        <div class="sub">本机运行 · 不上传任何账号数据</div>
+      </div>
+    </div>
+    <div id="summary" class="summary">正在读取状态…</div>
+    <button id="btnRefresh" class="btn">刷新</button>
+  </header>
+
+  <section class="stats">
+    <div class="stat">
+      <div class="stat-label">总积分</div>
+      <div id="statTotal" class="stat-value">—</div>
+      <div id="statTotalFoot" class="stat-foot">按平台分别计算</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">今日新增</div>
+      <div id="statGain" class="stat-value">—</div>
+      <div id="statGainFoot" class="stat-foot">来自签到奖励或余额变化</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">账号 / 已签</div>
+      <div id="statAccounts" class="stat-value">—</div>
+      <div id="statAccountsFoot" class="stat-foot">定时未启用</div>
+    </div>
+  </section>
+
+  <main class="main">
+    <section class="panel accounts">
+      <div class="panel-head">
+        <h2>账号</h2>
+        <span id="accountCount" class="pill">0 个</span>
+        <span id="pointsAt" class="pill soft"></span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="sortable num" data-key="seq">序号</th>
+              <th class="sortable" data-key="platform">平台</th>
+              <th class="sortable" data-key="name">账号</th>
+              <th class="sortable center" data-key="today">今日</th>
+              <th class="sortable num" data-key="streak">连签</th>
+              <th class="sortable num" data-key="balance">总积分</th>
+              <th class="sortable num" data-key="gain">今日+</th>
+              <th class="sortable num" data-key="expire">最早过期</th>
+              <th class="sortable num" data-key="checkin">上次签到</th>
+            </tr>
+          </thead>
+          <tbody id="accountRows"></tbody>
+        </table>
+        <div id="emptyHint" class="empty" hidden>
+          还没有账号。点右侧「添加账号」，每个号加一次。
+        </div>
+      </div>
+    </section>
+
+    <aside class="panel actions">
+      <div class="panel-head"><h2>操作</h2></div>
+      <button id="btnAdd" class="btn wide">添加账号</button>
+      <button id="btnAlias" class="btn wide">设置备注名</button>
+      <button id="btnDel" class="btn wide">删除选中账号</button>
+      <button id="btnCheckin" class="btn wide primary">立即签到</button>
+      <button id="btnPoints" class="btn wide">刷新积分</button>
+      <button id="btnSchedule" class="btn wide">启用定时</button>
+
+      <div class="divider"></div>
+      <div class="field-title">错峰设置（秒）</div>
+      <label class="field"><span>启动随机</span><input id="setJitter" type="number" min="0"></label>
+      <label class="field"><span>间隔起</span><input id="setGapMin" type="number" min="0"></label>
+      <label class="field"><span>间隔止</span><input id="setGapMax" type="number" min="0"></label>
+      <button id="btnSave" class="btn wide">保存设置</button>
+
+      <div class="divider"></div>
+      <div id="hint" class="hint">正在读取状态…</div>
+    </aside>
+
+    <section class="panel logpanel">
+      <div class="panel-head">
+        <h2>运行日志</h2>
+        <div class="log-tools">
+          <span id="jobStatus" class="job-status"></span>
+          <button id="btnClear" class="btn small">清空日志</button>
+        </div>
+      </div>
+      <div id="log" class="log"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    每天 <b>09:05 / 12:05 / 15:05 / 18:05 / 21:05</b> 自动检查；已完成的账号零请求跳过，失败的自动补签。
+    积分与到期时间读自官方接口，点「刷新积分」手动更新，超过 20 分钟打开界面会自动查一次。
+    令牌只保存在本机 <code>accounts.json</code>，界面与日志均不回显。
+  </footer>
+</div>
+
+<!-- 添加账号弹窗 -->
+<div id="modal" class="modal" hidden>
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2>添加账号</h2>
+      <button id="btnCloseModal" class="icon-btn" aria-label="关闭">×</button>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="wb">WorkBuddy 国内版</button>
+      <button class="tab" data-tab="intl">WorkBuddy AI 国际版</button>
+      <button class="tab" data-tab="trae">Trae CN</button>
+    </div>
+
+    <div class="tab-body" id="tab-wb">
+      <p class="desc">短信验证码登录，仅与官方域名通信。验证码由官方短信发送。</p>
+      <label class="field"><span>手机号</span><input id="phone" type="tel" placeholder="11 位手机号" autocomplete="off"></label>
+      <label class="field"><span>验证码</span><input id="smsCode" type="text" placeholder="收到的短信验证码" autocomplete="off"></label>
+      <div class="row">
+        <button id="btnSendSms" class="btn">发送验证码</button>
+        <button id="btnFinishSms" class="btn primary">完成登录</button>
+      </div>
+      <div id="smsStatus" class="status"></div>
+    </div>
+
+    <div class="tab-body" id="tab-intl" hidden>
+      <p class="desc">点击后打开官方授权页，用 Google / GitHub / X 登录授权；令牌自动写入 accounts.json，界面与日志都不回显。</p>
+      <p class="desc">每天还会用 0 积分限免模型发一次「hello」完成活跃保活（次日发 30/50 积分）。多个账号重复本步骤即可。</p>
+      <button id="btnIntl" class="btn primary">Google 授权登录</button>
+      <div id="intlStatus" class="status"></div>
+      <div id="authUrlBox" class="auth-url" hidden>
+        <div class="field-title">授权链接（如浏览器没自动打开，请手动复制）</div>
+        <input id="authUrl" type="text" readonly>
+        <div class="row">
+          <button id="btnCopyUrl" class="btn small">复制链接</button>
+          <button id="btnOpenUrl" class="btn small">打开授权页</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-body" id="tab-trae" hidden>
+      <p class="desc">只读取本机 Trae CN 客户端 storage.json 里的凭据并做 SHA-512 校验，不会修改客户端文件，也不会把令牌显示出来。</p>
+      <p class="desc">需要本机已安装并登录过 Trae CN。客户端每次续期都会轮换令牌，失效时重新导入一次即可。</p>
+      <button id="btnTrae" class="btn primary">导入本机 Trae 账号</button>
+      <div id="traeStatus" class="status"></div>
+    </div>
+
+    <div class="modal-foot">令牌只写入 accounts.json，等同于账号密码，请勿外传。</div>
+  </div>
+</div>
+
+<!-- 备注名弹窗 -->
+<div id="aliasModal" class="modal" hidden>
+  <div class="modal-card narrow">
+    <div class="modal-head">
+      <h2>设置备注名</h2>
+      <button id="btnCloseAlias" class="icon-btn" aria-label="关闭">×</button>
+    </div>
+    <p id="aliasTip" class="desc"></p>
+    <label class="field"><span>备注名</span><input id="aliasInput" type="text" maxlength="24" placeholder="例如：公司号 / 个人主力" autocomplete="off"></label>
+    <div class="row right">
+      <button id="btnAliasSave" class="btn primary">保存</button>
+    </div>
+    <div id="aliasStatus" class="status"></div>
+    <div class="modal-foot">留空即清除备注。只改本机显示，不动令牌与账号本身。</div>
+  </div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>

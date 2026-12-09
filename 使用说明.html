@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WorkBuddy 每日签到 · 使用说明（Windows 版）</title>
+<style>
+  :root{
+    --ink:#1f2937; --ink-2:#4b5563; --ink-3:#6b7280;
+    --line:#e5e7eb; --bg:#f7f8fa; --card:#ffffff;
+    --brand:#2563eb; --brand-soft:#eff6ff;
+    --ok:#047857; --ok-soft:#ecfdf5;
+    --warn:#b45309; --warn-soft:#fffbeb;
+    --danger:#b91c1c; --danger-soft:#fef2f2;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font:15px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:860px; margin:0 auto; padding:48px 24px 72px}
+  header{margin-bottom:36px}
+  .eyebrow{font-size:13px; letter-spacing:.08em; color:var(--brand); font-weight:600; text-transform:uppercase}
+  h1{font-size:31px; line-height:1.3; margin:10px 0 12px; letter-spacing:-.01em}
+  .sub{color:var(--ink-2); margin:0}
+  .meta{margin-top:16px; display:flex; flex-wrap:wrap; gap:8px}
+  .chip{font-size:12.5px; padding:3px 10px; border-radius:999px; background:#fff; border:1px solid var(--line); color:var(--ink-3)}
+  section{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:26px 28px; margin:18px 0}
+  h2{font-size:19px; margin:0 0 6px; letter-spacing:-.01em; display:flex; align-items:center; gap:10px}
+  h2 .n{flex:0 0 auto; width:24px; height:24px; border-radius:7px; background:var(--brand-soft); color:var(--brand);
+        font-size:13px; font-weight:700; display:flex; align-items:center; justify-content:center}
+  h3{font-size:15.5px; margin:22px 0 8px; color:var(--ink)}
+  .lead{color:var(--ink-2); margin:0 0 18px}
+  p{margin:10px 0}
+  ul,ol{margin:10px 0; padding-left:22px}
+  li{margin:5px 0}
+  code{font-family:"Cascadia Mono",Consolas,"Courier New",monospace; font-size:13px;
+       background:#f3f4f6; border:1px solid var(--line); border-radius:5px; padding:1px 5px; color:#334155}
+  kbd{font-family:inherit; font-size:12.5px; background:#fff; border:1px solid #cbd5e1; border-bottom-width:2px;
+      border-radius:5px; padding:1px 6px; color:var(--ink-2)}
+  table{width:100%; border-collapse:collapse; margin:14px 0; font-size:14px}
+  th,td{text-align:left; padding:9px 12px; border-bottom:1px solid var(--line); vertical-align:top}
+  th{background:#fafbfc; color:var(--ink-3); font-weight:600; font-size:13px; white-space:nowrap}
+  tr:last-child td{border-bottom:none}
+  td code{font-size:12.5px}
+  .steps{display:grid; gap:12px; margin:16px 0 4px}
+  .step{display:flex; gap:14px; align-items:flex-start; padding:14px 16px; border:1px solid var(--line); border-radius:11px; background:#fcfcfd}
+  .step .idx{flex:0 0 auto; width:26px; height:26px; border-radius:50%; background:var(--brand); color:#fff;
+             font-size:13px; font-weight:700; display:flex; align-items:center; justify-content:center; margin-top:2px}
+  .step b{display:block; font-size:14.5px}
+  .step span{color:var(--ink-2); font-size:13.5px}
+  .note{border-left:3px solid var(--brand); background:var(--brand-soft); border-radius:0 8px 8px 0; padding:12px 16px; margin:16px 0; font-size:14px; color:#1e3a8a}
+  .warn{border-left:3px solid var(--warn); background:var(--warn-soft); border-radius:0 8px 8px 0; padding:12px 16px; margin:16px 0; font-size:14px; color:#7c2d12}
+  .danger{border-left:3px solid var(--danger); background:var(--danger-soft); border-radius:0 8px 8px 0; padding:12px 16px; margin:16px 0; font-size:14px; color:#7f1d1d}
+  .ok{border-left:3px solid #10b981; background:var(--ok-soft); border-radius:0 8px 8px 0; padding:12px 16px; margin:16px 0; font-size:14px; color:#065f46}
+  details{border:1px solid var(--line); border-radius:10px; padding:0 16px; margin:10px 0; background:#fcfcfd}
+  details[open]{padding-bottom:12px}
+  summary{cursor:pointer; padding:12px 0; font-weight:600; font-size:14.5px; color:var(--ink); list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"▸"; color:var(--brand); margin-right:8px; display:inline-block; transition:transform .15s}
+  details[open] summary::before{transform:rotate(90deg)}
+  details p,details ul{font-size:14px; color:var(--ink-2); margin:6px 0}
+  footer{color:var(--ink-3); font-size:13px; text-align:center; margin-top:34px; line-height:1.9}
+  .tag{display:inline-block; font-size:12px; padding:1px 8px; border-radius:6px; background:#f1f5f9; color:var(--ink-2); margin-left:6px}
+  @media print{
+    body{background:#fff} .wrap{padding:0} section{border:none; padding:0 0 18px; break-inside:avoid}
+    details{background:#fff} details:not([open]) p, details:not([open]) ul{display:block}
+  }
+  @media (max-width:600px){
+    .wrap{padding:28px 16px 48px} section{padding:20px 18px} h1{font-size:25px}
+    table{font-size:13px} th,td{padding:8px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">使用说明</div>
+  <h1>WorkBuddy 每日签到 · Windows 版</h1>
+  <p class="sub">每天自动为多个账号完成签到、领取积分，并显示各平台余额与积分到期。本包由 macOS 版 v1.9 移植，业务逻辑与原版一致。</p>
+  <div class="meta">
+    <span class="chip">对应 macOS v1.9</span>
+    <span class="chip">Windows 10 / 11</span>
+    <span class="chip">Python 3.9+</span>
+    <span class="chip">零第三方依赖</span>
+    <span class="chip">数据仅存本机</span>
+  </div>
+</header>
+
+<section>
+  <h2><span class="n">1</span>三步就能跑起来</h2>
+  <p class="lead">第一次使用按顺序做这三步，之后基本不用再管。</p>
+  <div class="steps">
+    <div class="step">
+      <div class="idx">1</div>
+      <div><b>双击「启动签到中心.bat」</b>
+        <span>会打开一个浏览器窗口作为操作界面。首次启动可能稍慢，窗口出现前请不要重复双击。</span></div>
+    </div>
+    <div class="step">
+      <div class="idx">2</div>
+      <div><b>点「添加账号」，登录一次</b>
+        <span>选平台 → 按提示登录。可以加多个账号，登录状态会保存在本机，之后长期有效（到期会自动续期）。</span></div>
+    </div>
+    <div class="step">
+      <div class="idx">3</div>
+      <div><b>点「立即签到」，再点「启用定时」</b>
+        <span>先手动跑一次确认能成功，再开自动。之后每天 5 个时间点自动检查，已完成的账号不会重复请求。</span></div>
+    </div>
+  </div>
+  <div class="note">
+    整个过程中，程序只在本机 <code>127.0.0.1</code> 上通信，不上传任何数据到第三方；签到请求直接发往各平台官方接口。
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">2</span>运行环境</h2>
+  <table>
+    <tr><th style="width:130px">系统</th><td>Windows 10 / 11（64 位）</td></tr>
+    <tr><th>Python</th><td>3.9 或更高版本，<b>只用标准库</b>，不需要 <code>pip install</code> 任何东西</td></tr>
+    <tr><th>网络</th><td>能直连各平台官方域名即可；不需要科学上网</td></tr>
+    <tr><th>磁盘</th><td>约 1 MB</td></tr>
+  </table>
+  <h3>程序怎么找到 Python</h3>
+  <p>启动器会按顺序自动查找，找到第一个就用：</p>
+  <ol>
+    <li><code>%USERPROFILE%\.workbuddy\binaries\python\versions\*</code>（WorkBuddy 客户端自带的 Python）</li>
+    <li>本目录下的 <code>python\python.exe</code>（便携版，放了就优先用它）</li>
+    <li><code>%LOCALAPPDATA%\Programs\Python\Python3*</code> 与 <code>C:\Python3*</code></li>
+    <li>系统 <code>PATH</code> 里的 <code>python.exe</code></li>
+  </ol>
+  <div class="ok">
+    想做成「拷给别人就能用」的绿色版：把任意 Python 3.9+ 的<b>便携版</b>整个放进本目录的 <code>python\</code> 文件夹（里面有 <code>python.exe</code>）即可，无需安装、无需配置环境变量。
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">3</span>添加账号</h2>
+  <p class="lead">界面右上角「添加账号」，支持三种平台。已登录过的账号会自动续期，一般不需要反复登录。</p>
+
+  <h3>WorkBuddy 国内版<span class="tag">手机号</span></h3>
+  <ul>
+    <li>输入手机号 → 点「发送验证码」→ 填入收到的短信验证码 → 登录。</li>
+    <li>登录后会显示账号名（手机号），可以连续添加多个。</li>
+  </ul>
+
+  <h3>WorkBuddy AI 国际版<span class="tag">Google 授权</span></h3>
+  <ul>
+    <li>点「Google 授权登录」，程序会给出一个官方授权链接，并自动打开浏览器。</li>
+    <li>在授权页登录并同意后，把浏览器地址栏里回调的<b>完整链接</b>粘贴回界面（链接很长，程序已自动复制到剪贴板）。</li>
+    <li>多个国际版账号重复本步骤即可。</li>
+  </ul>
+
+  <h3>Trae CN<span class="tag">读取本机登录态</span></h3>
+  <ul>
+    <li>需要本机<b>已安装并登录过</b> Trae CN 客户端。</li>
+    <li>点「导入 Trae 账号」，程序会只读地解密本机客户端的登录凭据（AES-128-CBC，解密后校验 SHA-512，校验不过即放弃，绝不使用未经验证的明文）。</li>
+    <li>导入过就不再需要 Trae 客户端保持登录；令牌失效时重新导入一次即可。</li>
+  </ul>
+
+  <div class="warn">
+    所有账号信息只写入本目录的 <code>accounts.json</code>，不会上传到任何服务器。<b>这个文件等同于账号密码</b>，请不要发给别人、不要同步到网盘或聊天软件。
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">4</span>界面怎么用</h2>
+  <table>
+    <tr><th style="width:130px">区域 / 按钮</th><th>作用</th></tr>
+    <tr><td>顶部三张卡片</td><td><b>总积分</b>（按平台分别合计，不同平台积分不能相加）、<b>今日新增</b>（今天实际到账的分数）、<b>账号 / 已签</b>。</td></tr>
+    <tr><td>账号列表</td><td>九列：序号、平台、账号、今日、连签、总积分、今日+、最早过期、上次签到。有备注名的账号显示「备注名 + 淡色原账号」。<b>点表头可以排序</b>：升序 → 降序 → 恢复默认，再点一次即可还原。</td></tr>
+    <tr><td>刷新</td><td>手动拉取一次最新状态（界面本身也会自动更新）。</td></tr>
+    <tr><td>删除选中账号</td><td>点击某一行把它选中，再点这个按钮删除。删除只影响本机记录。</td></tr>
+    <tr><td>立即签到</td><td>马上对所有账号跑一轮。当天已成功的账号会自动跳过，不会重复请求。</td></tr>
+    <tr><td>刷新积分</td><td>只查余额和到期，不签到、不保活。界面打开时若缓存超过 20 分钟，也会自己查一次。</td></tr>
+    <tr><td>设置备注名</td><td>给选中的账号起个好认的名字（最多 24 字），留空即清除。只改本机显示，不动令牌与账号本身。</td></tr>
+    <tr><td>实时日志</td><td>逐条显示请求与结果，包括本次获得的积分。失败会给出原因（令牌失效 / 无活动 / 网络错误等）。</td></tr>
+    <tr><td>错峰设置</td><td>启动随机延迟、账号之间的间隔（秒），避免多个账号在同一秒发请求，降低被风控的概率。改完记得点「保存设置」。</td></tr>
+    <tr><td>启用 / 停用定时</td><td>开启或关闭每日自动签到，开启后会显示具体时间点。</td></tr>
+    <tr><td>清空日志</td><td>只清理界面显示的日志，不影响账号和签到状态。</td></tr>
+  </table>
+  <div class="note">
+    关闭浏览器窗口不会停止自动签到；但<b>常驻模式</b>下关闭黑窗口会让当天剩余时间点失效，详见下一节。
+  </div>
+
+  <h3>积分这几列怎么读</h3>
+  <table>
+    <tr><th style="width:130px">列 / 数字</th><th>含义</th></tr>
+    <tr><td>总积分</td><td>官方接口返回的当前剩余额度，签到后会自动更新一次。查不到就显示「—」，不会瞎猜。</td></tr>
+    <tr><td>今日+</td><td>今天到账的分数。平台直接告诉我们的就用平台的数；不告诉的（国际版次日发放、Trae 无接口）用「今天余额 − 上次余额」推算，日志里会注明「按余额变化推算」。同一天重复刷新只覆盖、不累加。</td></tr>
+    <tr><td>最早过期</td><td>「哪天 · 多少分」——最近一批要清零的积分。剩 3 天以内日期会变橙色。这是提醒你优先花掉快过期的分。</td></tr>
+    <tr><td>上次签到</td><td>最后一次<b>签到成功</b>的时间。不是「打开程序」的时间，也不是「上次刷新」的时间。</td></tr>
+    <tr><td>Trae 为什么不显示积分</td><td>Trae 没有公开的余额接口（客户端走私有签名接口，本程序不复刻），所以总积分和到期一律显示「—」，但签到奖励的分数仍会记进「今日+」。</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2><span class="n">5</span>自动签到</h2>
+  <p class="lead">默认每天 5 个时间点：<b>09:05 / 12:05 / 15:05 / 18:05 / 21:05</b>。只要当天成功过一次，后面的时间点就零请求跳过；失败的会自动补跑。</p>
+  <h3>两种模式，程序自动选择</h3>
+  <table>
+    <tr><th style="width:140px">模式</th><th>特点</th></tr>
+    <tr><td><b>计划任务</b><br><span style="color:#6b7280;font-size:13px">首选</span></td>
+      <td>注册名为 <code>WorkBuddyDailyCheckin</code> 的 Windows 计划任务，<b>关掉控制台也能照常运行</b>，开机后无需手动干预。日志写入 <code>checkin.log</code>。</td></tr>
+    <tr><td><b>常驻定时</b><br><span style="color:#6b7280;font-size:13px">兜底</span></td>
+      <td>当系统策略禁止调用计划任务命令时自动降级：由控制台进程按点触发，并在「启动」文件夹放一个隐藏后台实例实现开机自启。界面会明确提示当前处于哪种模式。</td></tr>
+  </table>
+  <p>「停用定时」会同时删掉计划任务、清除常驻标记并移除开机自启，不会残留。</p>
+  <div class="warn">
+    如果界面提示处于<b>常驻定时</b>模式，请让控制台窗口（或它的隐藏后台实例）保持运行；否则非开机状态下的时间点不会被触发。日志里的时间戳可以用来确认是否真的跑过。
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">6</span>常见问题</h2>
+
+  <details>
+    <summary>双击后黑窗口一闪就没了 / 提示找不到 Python</summary>
+    <p>说明四个查找位置都没有可用的 Python。两种解决办法：</p>
+    <ul>
+      <li>安装 Python 3.9+（安装时勾选「Add Python to PATH」）；</li>
+      <li>更省事：下载 Python <b>便携版（embeddable / portable）</b>，解压后整个文件夹改名为 <code>python</code>，放到本目录下，确认里面有 <code>python.exe</code>。</li>
+    </ul>
+    <p>也可以双击 <code>命令行备用.bat</code>，它会把更详细的诊断信息留在窗口里。</p>
+  </details>
+
+  <details>
+    <summary>浏览器没有自动打开</summary>
+    <p>手动双击 <code>打开控制台.url</code>，或在浏览器地址栏输入 <code>http://127.0.0.1:8765/</code>。端口被占用时会自动顺延到 8766 – 8784，实际端口会打印在启动窗口和 <code>server.log</code> 里。</p>
+  </details>
+
+  <details>
+    <summary>提示「当前无进行中的签到活动」</summary>
+    <p>这是平台侧没有活动档期的正常提示，不是账号或程序故障。保活逻辑会照常执行，活动期间的活跃奖励一般次日发放。</p>
+  </details>
+
+  <details>
+    <summary>总积分一直显示「—」</summary>
+    <p>先点「刷新积分」。如果还是「—」，通常是令牌已失效（余额接口返回 401），重新添加该账号即可。</p>
+    <p>另外 <b>Trae 账号永远显示「—」</b>：它没有公开的余额接口，程序不去复刻客户端的私有签名，这是设计如此，不是故障。</p>
+  </details>
+
+  <details>
+    <summary>「今日+」的数字和平台显示的奖励对不上</summary>
+    <p>平台直接返回到账分数时用平台数据；不返回时用「今天余额 − 上次余额」推算，日志里会标「按余额变化推算」。</p>
+    <p>如果你在两次刷新之间用掉了一些积分，推算值会偏小——同一天只推一次，不会越刷越小。</p>
+  </details>
+
+  <details>
+    <summary>「最早过期」是红色的，要不要处理</summary>
+    <p>那表示最近一批积分要在 3 天内清零。积分不能转移，能做的就是在那之前多用一些（比如跑模型任务）。</p>
+    <p>程序只负责提示，不会自动消费你的积分。</p>
+  </details>
+
+  <details>
+    <summary>备注名改了会影响签到吗</summary>
+    <p>不会。备注名只是列表里的显示名，签到、缓存、去重全部用里面的原始账号名，改名前后状态完全一致。</p>
+  </details>
+
+  <details>
+    <summary>签到失败，提示令牌失效 / 需要重新登录</summary>
+    <p>账号登录态过期了。在界面里删掉该账号，重新走一次「添加账号」即可；其它账号不受影响。</p>
+  </details>
+
+  <details>
+    <summary>Trae 导入失败</summary>
+    <p>确认本机装过并登录过 Trae CN 客户端；程序会在 <code>%APPDATA%</code>、<code>%LOCALAPPDATA%</code> 下查找客户端的 <code>storage.json</code>。若客户端升级后格式变了，重新登录一次 Trae 再导入。</p>
+  </details>
+
+  <details>
+    <summary>公司网络 / 代理环境连不上</summary>
+    <p>程序默认强制直连，避免系统代理污染。如果必须走代理，设置环境变量 <code>WB_USE_SYSTEM_PROXY=1</code> 后重启控制台。</p>
+  </details>
+
+  <details>
+    <summary>我把整个文件夹搬到别的盘了</summary>
+    <p>所有路径都是相对路径，直接搬就能用。但如果已开启定时，请先「停用定时」再「启用定时」一次，让计划任务里的绝对路径重新生成。桌面快捷方式也需要重建（右键 → 新建 → 快捷方式，指向新的 <code>启动签到中心.bat</code>）。</p>
+  </details>
+
+  <details>
+    <summary>签到时间能不能改？</summary>
+    <p>默认 5 个时间点在 <code>windows_schedule.py</code> 顶部的 <code>TIMES</code> 里，用 24 小时制写就行。改完请重新「停用定时」→「启用定时」。</p>
+  </details>
+
+  <details>
+    <summary>怎么彻底卸载</summary>
+    <p>界面里点「停用定时」（会自动删掉计划任务和开机自启）→ 删除整个文件夹。程序不写注册表、不装服务，删完不留残留。</p>
+  </details>
+</section>
+
+<section>
+  <h2><span class="n">7</span>数据与安全</h2>
+  <table>
+    <tr><th style="width:170px">文件</th><th>内容</th></tr>
+    <tr><td><code>accounts.json</code></td><td>账号与令牌。<b>极敏感</b>，等同账号密码，注意保管。</td></tr>
+    <tr><td><code>.checkin_state.json</code></td><td>当天各账号的签到进度，用于避免重复请求。</td></tr>
+    <tr><td><code>checkin.log</code> / <code>server.log</code></td><td>运行日志，包含签到结果与时间。分享截图前建议先看一眼有没有敏感信息。</td></tr>
+  </table>
+  <ul>
+    <li>控制台只监听回环地址，且每次启动生成随机访问令牌（<code>X-WB-Token</code>），外部网页和局域网内其它设备都无法访问。</li>
+    <li>令牌不会出现在界面、日志或接口返回中。</li>
+    <li>打包分发时请<b>不要</b>把 <code>accounts.json</code>、<code>tokens.txt</code>、日志一起打包。</li>
+  </ul>
+  <div class="danger">
+    请仅用于<b>本人已有账号</b>的日常自动化，并遵守各平台的服务条款。批量注册、多开小号、售卖积分等行为不在本工具的设计意图内。
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">8</span>目录里都有什么</h2>
+  <table>
+    <tr><th style="width:210px">文件</th><th>作用</th></tr>
+    <tr><td><code>启动签到中心.bat</code></td><td><b>主入口</b>，双击即用</td></tr>
+    <tr><td><code>立即签到.bat</code></td><td>不开界面，直接跑一次签到</td></tr>
+    <tr><td><code>添加账号-国内版.bat</code><br><code>添加账号-国际版.bat</code><br><code>导入Trae账号.bat</code></td><td>命令行方式添加账号（界面里都有对应按钮，这些是备用）</td></tr>
+    <tr><td><code>启用定时.bat</code> / <code>停用定时.bat</code></td><td>定时开关</td></tr>
+    <tr><td><code>命令行备用.bat</code></td><td>环境自检，出问题时先跑它</td></tr>
+    <tr><td><code>server.py</code> + <code>web\</code></td><td>本地网页控制台（服务端 + 界面）</td></tr>
+    <tr><td><code>checkin.py</code> / <code>providers.py</code> 等</td><td>签到与各平台接口逻辑</td></tr>
+    <tr><td><code>windows_schedule.py</code> / <code>scheduled_run.pyw</code></td><td>Windows 定时实现</td></tr>
+    <tr><td><code>win_compat.py</code> / <code>aes_cbc.py</code></td><td>编码、子进程、剪贴板、AES 解密等兼容层</td></tr>
+    <tr><td><code>accounts.example.json</code></td><td>配置模板，字段含义写在里面，可对照修改</td></tr>
+    <tr><td><code>assets\icon.ico</code></td><td>程序图标，可用于创建快捷方式</td></tr>
+    <tr><td><code>README-Windows.md</code></td><td>技术向说明：与原 macOS 版的差异、实现细节</td></tr>
+  </table>
+  <p style="color:#6b7280;font-size:13.5px;margin-top:14px">
+    首次运行后会自动生成 <code>accounts.json</code>、<code>.checkin_state.json</code>、<code>.checkin_balance.json</code>（积分缓存）、日志和 <code>打开控制台.url</code>，这些都是运行时产物，不需要手动创建。
+    删掉 <code>.checkin_balance.json</code> 只是让积分显示回到「—」，下一次刷新会重新写回，不影响签到记录。
+  </p>
+</section>
+
+<footer>
+  移植自 macOS 版 <code>签到中心</code> v1.9 · 业务逻辑原样保留，仅重写外壳层<br>
+  使用前请阅读最后一节的安全提示 · 遇到说明里没覆盖的问题，把 <code>server.log</code> 末几行发出来最有助于定位
+</footer>
+
+</div>
+</body>
+</html>
